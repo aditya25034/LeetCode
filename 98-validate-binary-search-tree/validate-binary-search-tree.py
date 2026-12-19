@@ -6,19 +6,24 @@
 #         self.right = right
 class Solution:
     def isValidBST(self, root: TreeNode | None) -> bool:
-        self.arr = []
+        self.value = float("-inf")
+        self.flag = True
         self.inorder(root)
-        return self.is_sorted(self.arr)
+        return self.flag
         
 
     def inorder(self , root ):
         if root.left is not None:
             self.inorder(root.left)
             
-        self.arr.append(root.val)
+        if root.val <= self.value:
+            self.flag = False
+        else:
+            self.value = root.val
 
         if root.right is not None:
             self.inorder(root.right)
+
 
     def is_sorted(self ,arr):
         for i in range(len(arr)-1):
