@@ -23,10 +23,3 @@ class Solution:
 
         if root.right is not None:
             self.inorder(root.right)
-
-
-    def is_sorted(self ,arr):
-        for i in range(len(arr)-1):
-            if arr[i] >= arr[i+1]:
-                return False
-        return True
