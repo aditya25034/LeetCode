@@ -34,7 +34,11 @@ class Solution:
 
         nums.sort()
         ans = set()
-        for i in range(len(nums)):
+        for i in range(len(nums)-2):
+            if nums[i] > 0:
+                break
+            if i>0 and nums[i] == nums[i-1]:
+                continue
             j=i+1
             k=len(nums)-1
             while j<k:
@@ -46,7 +50,7 @@ class Solution:
                     j+=1
                 elif curr > 0:
                     k-=1
-                elif curr < 0:
+                else:
                     j+=1
                 
                     
